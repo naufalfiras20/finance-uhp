@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+from flows import pr as _pr, ca as _ca
 B6=[
 ('h1','Pengajuan Budget'),
 ('p','Modul untuk mengajukan, menyetujui, membayar, dan mempertanggungjawabkan pengeluaran. Ada dua jenis pengajuan:'),
@@ -8,6 +9,8 @@ B6=[
 ]),
 ('h2','Alur persetujuan'),
 ('p','Alur: <b>Pengaju → Atasan (sesuai jenjang) → Finance → Dibayar</b>. Untuk CA ditambah <b>Settlement → Atasan → Finance → Selesai</b>.'),
+('flow',_pr(),'Alur Payment Request (PR)'),
+('flow',_ca(),'Alur Cash Advance (CA), termasuk settlement'),
 ('table',['Status','Arti'],[
  ['Draft','Disimpan, belum diajukan.'],
  ['Menunggu atasan','Menunggu persetujuan atasan di jenjang approval pengaju.'],

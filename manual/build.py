@@ -56,6 +56,9 @@ def render():
                 out.append('<div class="box %s"><span class="lbl">%s</span><div>%s</div></div>'%(k,lab,b[1]))
             elif k=='table':
                 out.append('<table class="tb"><thead><tr>%s</tr></thead><tbody>%s</tbody></table>'%(''.join('<th>%s</th>'%h for h in b[1]),''.join('<tr>%s</tr>'%''.join('<td>%s</td>'%c for c in r) for r in b[2])))
+            elif k=='flow':
+                fig_n[0]+=1
+                out.append('<figure><div class="flow">%s</div><figcaption><b>Gambar %d.</b> %s</figcaption></figure>'%(b[1],fig_n[0],b[2]))
             elif k=='fig':
                 fig_n[0]+=1
                 leg=''
@@ -103,6 +106,7 @@ table.tb{border-collapse:collapse;width:100%;margin:2mm 0 5mm;font-size:9.5pt;pa
 .tb tr:nth-child(even) td{background:#f7f7f9}
 .tb tr{page-break-inside:avoid}
 figure{margin:3mm 0 6mm;page-break-inside:avoid}
+.flow{border:1px solid #d5d5db;border-radius:2.5mm;padding:4mm;background:#fafafc}
 .shot{border:1px solid #cfcfd6;border-radius:2.5mm;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .shot img{display:block;width:100%}
 figcaption{font-size:9pt;color:#555;margin:1.8mm 0 1.5mm;text-align:center}
