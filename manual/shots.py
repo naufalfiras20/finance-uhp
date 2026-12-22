@@ -71,6 +71,7 @@ SH={
  'br_approver':dict(hash='br/b1',role='Approver',seed=True,h=1000),
  'br_finance':dict(hash='br/b2',seed=True,h=1000),
  'br_pay':dict(hash='br/b3',seed=True,js="bPayModal('b3','pay');await new Promise(r=>setTimeout(r,500));",h=900),
+ 'br_unpay':dict(hash='budget',seed=True,js="const b=S.budgets.find(x=>x.kind==='PR'&&x.status==='done'&&x.pay);location.hash='#br/'+b.id;await new Promise(r=>setTimeout(r,500));bUnpayModal(b.id);await new Promise(r=>setTimeout(r,500));",h=900),
  'br_settle':dict(hash='br/b6',role='Staff',seed=True,h=1100),
  'br_nf':dict(hash='br/new?kind=PR',role='Staff',seed=True,h=1000,js="dD.desc='Langganan software desain tim';dD.items[0]={d:'Langganan Canva tim',np:true,cat:'sw',qty:1,price:1500000};nav();await new Promise(r=>setTimeout(r,500));"),
  'hpp_all':dict(hash='hpp',seed=True,js="nav();await new Promise(r=>setTimeout(r,300));"),
