@@ -1,3 +1,4 @@
+import webnav
 # -*- coding: utf-8 -*-
 import os, io, base64, re, sys, html, subprocess, datetime
 from PIL import Image
@@ -135,7 +136,7 @@ def main():
     doc='<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>%s</title><style>%s</style></head><body>%s%s%s%s</body></html>'%(TITLE,CSS,cover,tochtml,howto,body)
     if WEB:
         extra='''<style>@media screen{body{background:#f3f3f6}.page{max-width:900px;margin:0 auto;background:#fff;padding:0 28px 60px;box-shadow:0 0 20px rgba(0,0,0,.08)}.cover{height:auto;width:auto;min-height:420px;margin:0 -28px;padding:60px 40px;page-break-after:auto}.cover h1{margin-top:60px;font-size:34pt}.cover .ver{position:static;margin-top:40px}.chap{padding:40px 0 0}.toc{page-break-after:auto;padding-top:20px}.dl{display:inline-block;margin-top:18px;padding:8px 16px;background:#e0734a;color:#fff;border-radius:6px;text-decoration:none;font-weight:600;font-size:11pt}.shot img{cursor:zoom-in}}</style>'''
-        d2=doc.replace('</head>',extra+'</head>').replace('<body>','<body><div class="page">').replace('</body>','</div><script>document.querySelectorAll(".shot img").forEach(i=>i.onclick=()=>window.open(i.src))</script></body>')
+        d2=doc.replace('</head>','<meta name="viewport" content="width=device-width,initial-scale=1">'+extra+webnav.CSS+'</head>').replace('<body>','<body>'+webnav.HTML+'<div class="page">').replace('</body>','</div>'+webnav.JS+'</body>')
         d2=d2.replace('<div class="ver">','<a class="dl" href="Buku-Panduan-Finance-Monitoring.pdf">Unduh PDF</a><div class="ver">')
         open(os.path.join(ROOT,'..','panduan','index.html'),'w',encoding='utf-8').write(d2)
         return toc
