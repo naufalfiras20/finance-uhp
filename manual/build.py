@@ -10,7 +10,8 @@ from content3 import B6,B7,B8
 from content4 import B9
 CH=[B1,B2,B3,B4,B5,B6,B7,B8,B9]
 TITLE='Buku Panduan Finance Monitoring'
-VERSI='Versi 1.0 · 22 Desember 2026'
+VERSI='Versi 1.1 · 23 Desember 2026'
+LOGO='data:image/png;base64,'+base64.b64encode(open(os.path.join(ROOT,'logo.png'),'rb').read()).decode()
 fig_n=[0]
 WEB=os.environ.get('WEB')
 def img_uri(name):
@@ -41,7 +42,7 @@ def render():
             if k=='h1':
                 chn+=1;secn=0;num=str(chn)
                 toc.append((1,num,b[1],'c%d'%chn))
-                out.append('<section class="chap"><div class="chnum">BAB %d</div><h1 id="c%d">%s</h1></section>'%(chn,chn,b[1]))
+                out.append('<section class="chap"><h1 id="c%d"><span class="chnum">%d</span> %s</h1></section>'%(chn,chn,b[1]))
             elif k=='h2':
                 secn+=1;sid='c%ds%d'%(chn,secn)
                 label='%d.%d'%(chn,secn) if chn<9 else ''
@@ -71,49 +72,43 @@ CSS='''
 @page{size:A4;margin:18mm 16mm 18mm 16mm;@bottom-center{content:counter(page);font:9pt system-ui;color:#888}@bottom-left{content:"Finance Monitoring · Buku Panduan";font:8pt system-ui;color:#aaa}}
 @page :first{margin:0;@bottom-center{content:none}@bottom-left{content:none}}
 *{box-sizing:border-box}
-body{font:10.5pt/1.55 -apple-system,"Segoe UI",system-ui,Helvetica,Arial,sans-serif;color:#1d1d1f;margin:0}
-.cover{height:297mm;width:210mm;background:linear-gradient(160deg,#111 0%,#1f1f24 55%,#3a2118 100%);color:#fff;padding:30mm 22mm;position:relative;page-break-after:always}
-.cover .brand{letter-spacing:.18em;font-weight:700;font-size:12pt;color:#e0734a}
-.cover h1{font-size:40pt;line-height:1.08;margin:70mm 0 8mm;font-weight:700}
-.cover p{font-size:13pt;color:#cfcfd4;max-width:130mm}
-.cover .ver{position:absolute;left:22mm;bottom:26mm;color:#aaa;font-size:10pt}
+body{font:10.5pt/1.5 -apple-system,"Segoe UI",system-ui,Helvetica,Arial,sans-serif;color:#1a1a1a;margin:0}
+.cover{height:297mm;width:210mm;background:#fff;padding:24mm 22mm;position:relative;page-break-after:always}
+.cover .brand img{display:block;width:46mm}
+.cover h1{font-size:30pt;line-height:1.15;margin:62mm 0 5mm;font-weight:600}
+.cover p{font-size:11.5pt;color:#444;max-width:125mm}
+.cover .ver{position:absolute;left:22mm;right:22mm;bottom:24mm;border-top:1px solid #1a1a1a;padding-top:3mm;color:#444;font-size:9.5pt}
 .toc{page-break-after:always}
-.toc h1{font-size:22pt;margin:0 0 6mm}
+.toc h1{font-size:18pt;font-weight:600;margin:0 0 5mm}
 .toc a{color:inherit;text-decoration:none}
-.toc .l1{font-weight:700;margin-top:3.2mm;font-size:11pt}
-.toc .l2{margin-left:7mm;color:#444;font-size:10pt}
-.toc .n{display:inline-block;min-width:16mm;color:#e0734a;font-weight:600}
-.toc .l1 .n{min-width:16mm}
-.toc .row{display:flex;justify-content:space-between;gap:4mm}.toc .row .pg{color:#888;font-weight:400;min-width:8mm;text-align:right}
-.chap{page-break-before:always;padding:46mm 0 0}
-.chap .chnum{color:#e0734a;font-weight:700;letter-spacing:.2em;font-size:11pt}
-.chap h1{font-size:30pt;margin:2mm 0 6mm;line-height:1.1;border-bottom:3px solid #e0734a;padding-bottom:5mm}
-h2{font-size:16pt;margin:9mm 0 3mm;page-break-after:avoid;border-bottom:1px solid #ddd;padding-bottom:1.5mm}
-h2 .sn{color:#e0734a;margin-right:2mm}
-h3{font-size:12pt;margin:6mm 0 2mm;page-break-after:avoid;color:#333}
+.toc .l1{font-weight:600;margin-top:3mm;font-size:10.5pt}
+.toc .l2{color:#333;font-size:10pt}
+.toc .n{display:inline-block;width:12mm}
+.toc .row{display:flex;justify-content:space-between;gap:4mm}.toc .row .pg{color:#333;font-weight:400;min-width:8mm;text-align:right}
+.chap{page-break-before:always}
+.chap h1{font-size:21pt;font-weight:600;margin:0 0 6mm;line-height:1.2;border-bottom:1.5px solid #1a1a1a;padding-bottom:3mm}
+.chap .chnum{display:inline-block;min-width:12mm}
+h2{font-size:14pt;font-weight:600;margin:9mm 0 2.5mm;page-break-after:avoid}
+h2 .sn{display:inline-block;min-width:12mm}
+h3{font-size:11pt;font-weight:600;margin:5.5mm 0 1.5mm;page-break-after:avoid}
 p{margin:0 0 3mm}
-ul,ol{margin:0 0 3.5mm;padding-left:6mm}li{margin:0 0 1.4mm}
-ol.steps{list-style:none;padding-left:0;counter-reset:s}
-ol.steps li{counter-increment:s;position:relative;padding-left:9mm;margin-bottom:2mm}
-ol.steps li::before{content:counter(s);position:absolute;left:0;top:.15mm;width:6mm;height:6mm;border-radius:50%;background:#1d1d1f;color:#fff;font:700 8.5pt/6mm system-ui;text-align:center}
-.box{border-radius:3mm;padding:3mm 4mm;margin:3mm 0 4mm;page-break-inside:avoid;font-size:10pt}
-.box .lbl{display:block;margin-bottom:.8mm;font-size:9pt;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
-.box.note{background:#eef3fb;border-left:1.2mm solid #3b78d0}.box.note .lbl{color:#3b78d0}
-.box.tip{background:#eaf6ee;border-left:1.2mm solid #2a9a55}.box.tip .lbl{color:#2a9a55}
-.box.warn{background:#fdf0e6;border-left:1.2mm solid #d9822b}.box.warn .lbl{color:#c06a12}
-table.tb{border-collapse:collapse;width:100%;margin:2mm 0 5mm;font-size:9.5pt;page-break-inside:auto}
-.tb th{background:#1d1d1f;color:#fff;text-align:left;padding:2mm 2.5mm;font-weight:600}
-.tb td{padding:2mm 2.5mm;border-bottom:1px solid #e4e4e8;vertical-align:top}
-.tb tr:nth-child(even) td{background:#f7f7f9}
+ul,ol{margin:0 0 3.5mm;padding-left:6mm}li{margin:0 0 1.2mm}
+ol.steps li{padding-left:1.5mm}
+.box{border-top:1px solid #bbb;border-bottom:1px solid #bbb;padding:2.2mm 0;margin:3.5mm 0 4.5mm;page-break-inside:avoid;font-size:10pt;display:flex;gap:4mm}
+.box .lbl{flex:none;width:20mm;font-weight:600}
+.box.warn .lbl{color:#b3261e}
+table.tb{border-collapse:collapse;width:100%;margin:2mm 0 5mm;font-size:9.5pt;page-break-inside:auto;border-bottom:1px solid #1a1a1a}
+.tb th{text-align:left;padding:1.6mm 3mm 1.6mm 0;font-weight:600;border-top:1px solid #1a1a1a;border-bottom:1px solid #1a1a1a;vertical-align:bottom}
+.tb td{padding:1.7mm 3mm 1.7mm 0;border-bottom:1px solid #ddd;vertical-align:top}
 .tb tr{page-break-inside:avoid}
-figure{margin:3mm 0 6mm;page-break-inside:avoid}
-.flow{border:1px solid #d5d5db;border-radius:2.5mm;padding:4mm;background:#fafafc}
-.shot{border:1px solid #cfcfd6;border-radius:2.5mm;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+figure{margin:3.5mm 0 6mm;page-break-inside:avoid}
+.flow{padding:2mm 0}
+.shot{border:1px solid #bbb}
 .shot img{display:block;width:100%}
-figcaption{font-size:9pt;color:#555;margin:1.8mm 0 1.5mm;text-align:center}
+figcaption{font-size:9pt;color:#444;margin:1.6mm 0 2mm}figcaption b{font-weight:600;color:#1a1a1a}
 ol.legend{list-style:none;padding:0;margin:1mm 0 0;font-size:9.5pt}
-ol.legend li{display:flex;gap:2.5mm;align-items:flex-start;margin-bottom:1.2mm}
-.dot{flex:none;width:5.5mm;height:5.5mm;border-radius:50%;background:#e5322d;color:#fff;font:700 8pt/5.5mm system-ui;text-align:center}
+ol.legend li{display:flex;gap:2.5mm;align-items:flex-start;margin-bottom:1.1mm}
+.dot{flex:none;width:5mm;height:5mm;border-radius:50%;background:#e5322d;color:#fff;font:600 8pt/5mm system-ui;text-align:center}
 '''
 PAGES=[]
 def main():
@@ -122,20 +117,20 @@ def main():
     tochtml='<div class="toc"><h1>Daftar Isi</h1>'
     for k,(lv,n,t,i) in enumerate(toc):
         pg=pages[k] if k<len(pages) else ''
-        lab=('BAB '+n) if lv==1 else n
+        lab=n
         tochtml+='<div class="l%d"><a class="row" href="#%s"><span><span class="n">%s</span>%s</span><span class="pg">%s</span></a></div>'%(lv,i,lab,t,pg)
     tochtml+='</div>'
-    howto='''<section class="toc" style="page-break-before:auto"><h1 style="font-size:18pt">Cara memakai buku ini</h1>
+    howto='''<section class="toc" style="page-break-before:auto"><h1>Cara memakai buku ini</h1>
 <p>Buku ini menjelaskan setiap modul Finance Monitoring langkah demi langkah, dengan gambar layar. Cari bab sesuai tugas Anda lewat Daftar Isi.</p>
 <ul><li><b>Lingkaran merah bernomor</b> pada gambar menunjuk elemen yang dijelaskan di daftar bernomor tepat di bawah gambar.</li>
 <li><b>Tombol dan menu</b> ditulis tebal, misalnya <b>Simpan</b> atau <b>Proses ▾</b>. Jalur menu ditulis dengan tanda panah, misalnya <b>Penjualan → Faktur Berulang</b>.</li>
-<li>Kotak <b style="color:#3b78d0">Catatan</b> berisi informasi tambahan, <b style="color:#2a9a55">Tips</b> berisi cara yang lebih cepat, dan <b style="color:#c06a12">Perhatian</b> berisi hal yang bisa membuat transaksi ditolak atau data berubah.</li>
+<li><b>Catatan</b> berisi informasi tambahan, <b>Tips</b> berisi cara yang lebih cepat, dan <b>Perhatian</b> berisi hal yang bisa membuat transaksi ditolak atau data berubah.</li>
 <li>Semua gambar memakai <b>data contoh</b>. Angka dan nama di aplikasi Anda berbeda.</li>
 <li>Tombol yang tidak terlihat di layar Anda berarti peran Anda tidak punya hak itu. Lihat Lampiran A.</li></ul></section>'''
-    cover='<div class="cover"><div class="brand">UPSCALE HOUSE</div><h1>Buku Panduan<br>Finance Monitoring</h1><p>Panduan lengkap penggunaan aplikasi: penjualan, faktur dan pembayaran, proyeksi, komisi, kas dan pajak, pengajuan budget, laporan, serta pengaturan.</p><div class="ver">%s<br>Aplikasi internal · Untuk Master, Finance, Accounting, dan Staff</div></div>'%VERSI
+    cover='<div class="cover"><div class="brand"><img alt="Upscale House Project" src="'+LOGO+'"></div><h1>Buku Panduan <br>Finance Monitoring</h1><p>Panduan lengkap penggunaan aplikasi: penjualan, faktur dan pembayaran, proyeksi, komisi, kas dan pajak, pengajuan budget, laporan, serta pengaturan.</p><div class="ver">%s<br>Aplikasi internal · Untuk Master, Finance, Accounting, dan Staff</div></div>'%VERSI
     doc='<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>%s</title><style>%s</style></head><body>%s%s%s%s</body></html>'%(TITLE,CSS,cover,tochtml,howto,body)
     if WEB:
-        extra='''<style>@media screen{body{background:#f3f3f6}.page{max-width:900px;margin:0 auto;background:#fff;padding:0 28px 60px;box-shadow:0 0 20px rgba(0,0,0,.08)}.cover{height:auto;width:auto;min-height:420px;margin:0 -28px;padding:60px 40px;page-break-after:auto}.cover h1{margin-top:60px;font-size:34pt}.cover .ver{position:static;margin-top:40px}.chap{padding:40px 0 0}.toc{page-break-after:auto;padding-top:20px}.dl{display:inline-block;margin-top:18px;padding:8px 16px;background:#e0734a;color:#fff;border-radius:6px;text-decoration:none;font-weight:600;font-size:11pt}.shot img{cursor:zoom-in}}</style>'''
+        extra='''<style>@media screen{.page{max-width:860px;margin:0 auto;padding:36px 36px 60px}.cover{height:auto;width:auto;padding:0 0 24px}.cover .brand img{width:170px}.cover h1{margin:44px 0 12px;font-size:26pt}.cover .ver{position:static;margin-top:28px}.toc{padding-top:20px}.dl{display:inline-block;margin-top:6px;color:#0066cc}.shot img{cursor:zoom-in}}</style>'''
         d2=doc.replace('</head>','<meta name="viewport" content="width=device-width,initial-scale=1">'+extra+webnav.CSS+'</head>').replace('<body>','<body>'+webnav.HTML+'<div class="page">').replace('</body>','</div>'+webnav.JS+'</body>')
         d2=d2.replace('<div class="ver">','<a class="dl" href="Buku-Panduan-Finance-Monitoring.pdf">Unduh PDF</a><div class="ver">')
         open(os.path.join(ROOT,'..','panduan','index.html'),'w',encoding='utf-8').write(d2)

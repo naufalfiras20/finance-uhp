@@ -3,28 +3,27 @@ CSS='''<style>
 #side,#bar,#pn,#lb{display:none}
 @media screen{
 .js body{overflow-x:hidden}
-.js #side{display:block;position:fixed;left:0;top:0;bottom:0;width:290px;overflow:auto;background:#fff;border-right:1px solid #e2e2e7;padding:18px 12px 40px;box-sizing:border-box;font-size:14px;line-height:1.35;z-index:20}
-#side .hd{font-weight:700;font-size:15px;margin:0 8px 10px;display:block;color:#1d1d1f;text-decoration:none}
-#side .all{width:100%;padding:8px;border:1px solid #cfcfd6;border-radius:6px;background:#fff;font:600 13px system-ui;cursor:pointer;margin-bottom:10px;color:#1d1d1f}
-#side .all.on{background:#1d1d1f;color:#fff}
-#side a.c{display:block;padding:7px 8px;border-radius:6px;color:#1d1d1f;text-decoration:none;font-weight:600}
-#side a.c small{display:block;color:#e0734a;font-size:11px;font-weight:700}
-#side a.s{display:none;padding:5px 8px 5px 18px;color:#555;text-decoration:none;border-radius:6px}
-#side a:hover{background:#f3f3f6}#side a.c.on{background:#fdf0e6}#side a.s.show{display:block}
+.js #side{display:block;position:fixed;left:0;top:0;bottom:0;width:290px;overflow:auto;background:#fff;border-right:1px solid #ddd;padding:18px 12px 40px;box-sizing:border-box;font-size:14px;line-height:1.35;z-index:20}
+#side .hd{font-weight:600;font-size:15px;margin:0 8px 10px;display:block;color:#1d1d1f;text-decoration:none}
+#side .all{padding:2px 8px;border:0;background:none;font:13px system-ui;cursor:pointer;margin-bottom:12px;color:#0066cc;text-decoration:underline}
+#side a.c{display:block;padding:6px 8px 6px 32px;text-indent:-24px;color:#1a1a1a;text-decoration:none}
+#side a.c small{display:inline-block;width:24px;text-indent:0;font-size:inherit}
+#side a.s{display:none;padding:4px 8px 4px 32px;color:#444;text-decoration:none}
+#side a:hover{text-decoration:underline}#side a.c.on{font-weight:600}#side a.s.show{display:block}
 .js .page{margin-left:max(290px,calc((100vw - 900px + 290px)/2));margin-right:auto}
 .js:not(.all) .hid{display:none!important}
 .js [id]{scroll-margin-top:16px}
 .js #pn{display:flex;justify-content:space-between;gap:12px;margin-top:40px;border-top:1px solid #ddd;padding-top:18px}
 .js.all #pn{display:none}
-#pn a{padding:10px 14px;border:1px solid #cfcfd6;border-radius:6px;text-decoration:none;color:#1d1d1f;font-size:14px;font-weight:600}
+#pn a{color:#0066cc;font-size:14px}
 #lb.on{display:flex;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:50;align-items:center;justify-content:center;padding:20px;cursor:zoom-out;box-sizing:border-box}
-#lb img{max-width:100%;max-height:100%;border-radius:6px}
+#lb img{max-width:100%;max-height:100%}
 }
 @media screen and (max-width:900px){
-.js #bar{display:flex;position:sticky;top:0;z-index:15;background:#1d1d1f;color:#fff;padding:10px 14px;font:600 14px system-ui;align-items:center;gap:10px}
-#bar button{background:#fff;color:#1d1d1f;border:0;border-radius:6px;padding:7px 12px;font:600 13px system-ui}
-.js #side{transform:translateX(-100%);transition:transform .15s;box-shadow:0 0 30px rgba(0,0,0,.3)}.js #side.open{transform:none}
-.js .page{margin:0;padding:0 16px 50px}.js .cover{margin:0 -16px}.js [id]{scroll-margin-top:60px}
+.js #bar{display:flex;position:sticky;top:0;z-index:15;background:#fff;color:#1a1a1a;border-bottom:1px solid #ddd;padding:10px 14px;font:600 14px system-ui;align-items:center;gap:10px}
+#bar button{background:#fff;color:#1a1a1a;border:1px solid #999;border-radius:4px;padding:6px 10px;font:600 13px system-ui}
+.js #side{transform:translateX(-100%);transition:transform .15s;visibility:hidden}.js #side.open{transform:none;visibility:visible}
+.js .page{margin:0;padding:20px 16px 50px}.js [id]{scroll-margin-top:60px}
 .js .page table.tb{display:block;overflow-x:auto}}
 </style><script>document.documentElement.classList.add('js')</script>'''
 HTML='<div id="bar"><button type="button" id="menu">☰ Daftar isi</button><span id="ttl"></span></div><nav id="side"></nav><div id="lb"></div>'
