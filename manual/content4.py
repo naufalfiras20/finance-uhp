@@ -3,7 +3,7 @@ B9=[
 ('h1','Lampiran'),
 ('h2','A. Hak akses bawaan per peran'),
 ('p','Nilai awal sebelum Master mengubahnya di Hak Akses Peran. ✔ = boleh, — = tidak.'),
-('table',['Hak akses','Master','Finance','Accounting','Staff'],[
+('table',['Hak akses','Master','Finance','Accounting','Operasional'],[
  ['Membuka Dashboard, Proyeksi, Kas & Bank, Komisi, Laporan, Pengaturan','✔','✔','✔ (hanya lihat)','—'],
  ['Membuka Penjualan','✔','✔','✔ (hanya lihat)','✔ (faktur & pembayarannya)'],
  ['Membuka Pengajuan Budget','✔','✔','✔ (hanya lihat)','✔'],
@@ -14,7 +14,7 @@ B9=[
  ['Setujui dan bayar komisi','✔','✔','—','—'],
  ['Tahap Finance pengajuan budget, susun budget non-faktur','✔','✔','—','—'],
  ['Ubah pengaturan','✔','✔','—','—'],
- ['Buat dan kelola akun Finance, Accounting, Staff','✔','✔','—','—'],
+ ['Buat dan kelola akun Finance, Accounting, Operasional','✔','✔','—','—'],
  ['Kelola akun Master, hapus akun, hak akses peran','✔','—','—','—'],
  ['Mengajukan PR/CA','✔','✔','—','✔ (sesuai jenjang approval)'],
 ]),
@@ -55,7 +55,7 @@ B9=[
 ('h3','Harian'),
 ('ul',['Buka notifikasi: pengajuan yang menunggu persetujuan, faktur jatuh tempo, settlement mendekati batas.','Catat penerimaan yang masuk ke rekening.','Update tindak lanjut di Penagihan Piutang.','Setujui atau tolak pengajuan budget yang menunggu.']),
 ('h3','Awal bulan'),
-('ul',['<b>Faktur Berulang</b>: tinjau dan terbitkan faktur pelanggan rutin.','<b>Susun proyeksi</b> bulan berikutnya bila perlu.','<b>Susun Budget Non-faktur</b> bulan ini (Salin dari bulan sebelumnya, lalu sesuaikan).','Pastikan <b>Budget per Faktur</b> untuk faktur baru sudah terisi agar staf tidak tertahan saat mengajukan.']),
+('ul',['<b>Faktur Berulang</b>: tinjau dan terbitkan faktur pelanggan rutin.','<b>Susun proyeksi</b> bulan berikutnya bila perlu.','<b>Susun Budget Non-faktur</b> bulan ini (Salin dari bulan sebelumnya, lalu sesuaikan).','Pastikan <b>Budget per Faktur</b> untuk faktur baru sudah terisi agar pengaju tidak tertahan saat mengajukan.']),
 ('h3','Sekitar tanggal 15 dan 20'),
 ('ul',['<b>Monitoring Pajak Bulanan</b>: setor PPh Final paling lambat tanggal 15, lapor paling lambat tanggal 20.','Periksa bukti potong (bupot) PPh yang diterima dari klien.']),
 ('h3','Akhir bulan'),

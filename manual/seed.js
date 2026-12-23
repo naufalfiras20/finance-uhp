@@ -1,5 +1,5 @@
 S.users.push({id:'u9',name:'Rani Pratama',role:'Staff',user:'rani'},{id:'u8',name:'Dewi Anggraini',role:'Staff',user:'dewi'});
-S.people={u9:{div:'mkt',chain:['u8']},u8:{div:'mkt',chain:[]}};
+S.people={u9:{div:'mkt',title:'Staff',chain:['u8']},u8:{div:'mkt',title:'Manager',chain:[]}};
 const t=iso(TODAY),dd=n=>iso(addDays(TODAY,n));
 const v1=S.invoices.find(v=>v.id==='v1'),v2=S.invoices.find(v=>v.id==='v2'),v3=S.invoices.find(v=>v.id==='v3');
 [v1,v2,v3].forEach((v,i)=>v.lines.forEach((l,j)=>{if(!(+l.cost>0)&&!(i===2&&j===0)){l.cost=Math.round((+l.price||1000000)*0.45)}}));
