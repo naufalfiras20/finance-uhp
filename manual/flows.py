@@ -29,7 +29,7 @@ def pr():
     b+=box(X[1],40,W,56,'Menunggu\natasan','',OR,'#d9822b')
     b+=box(X[2],40,W,56,'Menunggu\nFinance','',OR,'#d9822b')
     b+=box(X[3],40,W,56,'Disetujui','siap dibayar',OR,'#d9822b')
-    b+=box(X[4],40,W,56,'Selesai','PR dibayar',GR,'#2a9a55')
+    b+=box(X[4],40,W,56,'Telah dibayar','PR selesai',GR,'#2a9a55')
     for k,l in enumerate(['Ajukan','Setuju','Setuju','Bayar']):
         b+=arr(X[k]+W,68,X[k+1]-2,68,l,ly=-8)
     b+=box(X[1],150,W,44,'Ditolak','alasan wajib',RD,'#d23a35')
@@ -46,7 +46,7 @@ def ca():
     b+=box(X[1],30,W,54,'Menunggu\natasan','',OR,'#d9822b')
     b+=box(X[2],30,W,54,'Menunggu\nFinance','',OR,'#d9822b')
     b+=box(X[3],30,W,54,'Disetujui','siap dibayar',OR,'#d9822b')
-    b+=box(X[4],30,140,54,'Dana cair','batas settlement 7 hari',GR,'#2a9a55')
+    b+=box(X[4],30,140,54,'Telah dibayar','batas settlement 7 hari',GR,'#2a9a55')
     for k,l in enumerate(['Ajukan','Setuju','Setuju','Bayar']):
         b+=arr(X[k]+W,57,X[k+1]-2,57,l,ly=-8)
     # row 2 (right to left)
