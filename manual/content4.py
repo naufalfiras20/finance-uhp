@@ -35,7 +35,8 @@ B9=[
 ]),
 ('h2','C. Pesan yang sering muncul dan solusinya'),
 ('table',['Pesan / kondisi','Penyebab dan solusi'],[
- ['Item N: budget service "…" di faktur … belum diisi','Budget baris faktur kosong. Finance mengisi di Pengajuan Budget → Budget per Faktur, atau centang <b>Tanpa budget</b>. Lalu ajukan lagi.'],
+ ['Item N: budget service "…" di faktur … belum diisi / ditandai "Tanpa budget"','Finance sudah mendapat notifikasi otomatis dan mengisi budget-nya di Pengajuan Budget → Budget per Faktur. Simpan pengajuan sebagai draft, lalu ajukan lagi setelah terisi.'],
+ ['Bank penerima bukan BCA — isi KCP / cabang bank','Isi kolom <b>KCP / cabang</b> di bagian Penerima dana. Kolom ini hanya muncul bila banknya selain BCA.'],
  ['Budget kategori … belum diisi','Budget non-faktur kategori/departemen/bulan itu kosong. Master/Finance mengisi di Susun Budget Non-faktur.'],
  ['Pengajuan melebihi sisa budget — isi alasan','Nominal melebihi sisa budget kategori. Isi kolom alasan melebihi budget.'],
  ['Departemen Anda belum diatur','Minta Master/Finance mengatur divisi Anda di Pengaturan → Pengaju & approval.'],
