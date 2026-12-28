@@ -62,7 +62,7 @@ def ca():
     b+=arr(290,Y+27,252,Y+27,'Selisih',ly=-8)
     b+=arr(150,Y+27,112,Y+27,'Beres',ly=-8)
     b+=poly([(340,Y),(340,130),(60,130),(60,Y)],'#8a8a90','Realisasi pas dengan dana CA: langsung selesai',(200,124))
-    b+='<text x="200" y="250" text-anchor="middle" font-size="10.5" fill="#444">Kurang: Finance transfer · Lebih: pengaju kembalikan</text>'
+    b+='<text x="200" y="246" text-anchor="middle" font-size="10.5" fill="#444">Pemakaian lebih besar: Finance reimburse</text><text x="200" y="262" text-anchor="middle" font-size="10.5" fill="#444">Ada sisa dana: pengaju mengembalikan</text>'
     b+=box(430,278,180,46,'Dikembalikan','ke pengaju, dengan alasan',RD,'#b3261e')
     b+=poly([(480,Y+54),(480,278)],'#b3261e','Tolak',(458,256))
     b+=poly([(340,Y+54),(340,301),(428,301)],'#b3261e','Bukti perlu revisi',(382,318))
