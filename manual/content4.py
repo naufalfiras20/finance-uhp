@@ -45,6 +45,7 @@ B9=[
  ['N pemakaian belum ada notanya — lengkapi dulu sebelum top up','Buka CA Berjalan, pilih tab <b>Belum ada nota</b>, lalu isi notanya lewat <b>Ubah</b>.'],
  ['Tanggal selesai program sudah lewat','Minta Finance memperpanjang lewat <b>Ubah tanggal selesai</b>, atau tutup CA-nya.'],
  ['CA ini baru saja diubah orang lain','Pengaju dan Finance menyimpan bersamaan. Ulangi sekali lagi; data terbaru sudah dimuat.'],
+ ['Lengkapi rekening reimburse / isi alasan kenapa pemakaian melebihi dana CA','Total pemakaian lebih besar dari dana CA. Isi rekening dan alasan di bagian <b>Reimburse</b>.'],
  ['CA belum bisa diselesaikan / belum bisa selesai','Masih ada nota kosong, belum dicek, atau perlu revisi, ada top up yang diproses, atau reimburse/pengembalian belum tercatat. Lihat bagian <b>Syarat CA selesai</b> di halaman CA.'],
  ['Lampirkan invoice vendor / budgeting','Unggah lampiran. Untuk PR, bisa centang <b>Invoice vendor ditangguhkan</b> bila invoice menyusul.'],
  ['Komisi hanya bisa dibayar setelah klien lunas','Faktur terkait belum lunas. Tunggu atau catat penerimaan terlebih dulu.'],
