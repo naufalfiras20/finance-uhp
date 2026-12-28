@@ -56,7 +56,7 @@ def ca():
     b+=arr(640,84,640,Y-2,'Isi settlement',lx=-50,ly=0)
     b+=box(430,Y,W,54,'Settlement\nmenunggu\natasan','',OR,'#d9822b')
     b+=box(290,Y,W,54,'Settlement\nmenunggu\nFinance','',OR,'#d9822b')
-    b+=box(150,Y,W,54,'Selisih belum\ndiselesaikan','',OR,'#d9822b')
+    b+=box(150,Y,W,54,'Reimburse /\npengembalian\ndana','',OR,'#d9822b')
     b+=box(10,Y,W,54,'Selesai','',GR,'#2a9a55')
     b+=arr(570,Y+27,532,Y+27)+arr(430,Y+27,392,Y+27,'Setuju',ly=-8)
     b+=arr(290,Y+27,252,Y+27,'Selisih',ly=-8)
